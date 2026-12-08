@@ -21,8 +21,10 @@ export interface Dish {
   ingredients: string[];
   allergens: Allergen[];
   diets: Diet[];
-  /** Par de tonos para el placeholder visual del plato. */
+  /** Par de tonos de fondo mientras carga la foto (o si falla). */
   palette: [string, string];
+  /** URL de fotografía propia (opcional). Si falta, se usa una foto de demostración. */
+  image?: string;
   featured: boolean;
   available: boolean;
 }

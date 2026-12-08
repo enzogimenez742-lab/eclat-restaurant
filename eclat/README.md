@@ -151,3 +151,7 @@ Para usar fotografías reales:
 ## Licencia
 
 Proyecto de demostración. Podés usarlo como base para tu portafolio o para un proyecto propio.
+
+## Imágenes y móvil
+- Los platos y el hero usan fotografías de demostración (loremflickr/picsum), con respaldo al degradado de `palette`. Para fotos propias: campo `image` en cada plato (`src/data/seed.ts`) y `/public/images/hero.jpg`.
+- Navbar móvil con menú lateral accesible (foco atrapado, Escape, clic fuera, scroll bloqueado), CTA de reserva y cambio de tema; áreas táctiles ≥ 44 px, campos a 16 px (sin zoom en iOS) y respeto de safe-area.

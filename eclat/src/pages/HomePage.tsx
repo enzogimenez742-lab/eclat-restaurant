@@ -10,7 +10,7 @@ import { DishVisual } from '@/components/ui/DishVisual';
 import { EmptyState } from '@/components/ui/Feedback';
 import { LocationMap } from '@/components/map/LocationMap';
 import { clsx } from '@/lib/cn';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 
 function Reveal({ children, className }: { children: ReactNode; className?: string }) {
   const { ref, visible } = useScrollReveal<HTMLDivElement>();
@@ -28,12 +28,35 @@ function Reveal({ children, className }: { children: ReactNode; className?: stri
   );
 }
 
+function HeroPhoto() {
+  const sources = ['/images/hero.jpg', 'https://loremflickr.com/1600/1000/restaurant,fine-dining?lock=11', 'https://picsum.photos/seed/eclat-hero/1600/1000'];
+  const [attempt, setAttempt] = useState(0);
+  const [loaded, setLoaded] = useState(false);
+  if (attempt >= sources.length) return null;
+  return (
+    <img
+      key={sources[attempt]}
+      src={sources[attempt]}
+      alt=""
+      aria-hidden
+      width={1600}
+      height={1000}
+      decoding="async"
+      fetchPriority="high"
+      onLoad={() => setLoaded(true)}
+      onError={() => { setLoaded(false); setAttempt((a) => a + 1); }}
+      className={clsx('absolute inset-0 h-full w-full animate-kenburns object-cover mix-blend-luminosity transition-opacity duration-1000', loaded ? 'opacity-40' : 'opacity-0')}
+    />
+  );
+}
+
 function Hero() {
   const settings = useAppStore((s) => s.settings);
   return (
     <section className="relative flex min-h-[100svh] items-end overflow-hidden bg-carbon-950 text-ivory-100">
-      {/* Fondo cinematográfico: gradiente en movimiento. Reemplazable por una fotografía en /public/images/hero.jpg */}
+      {/* Fondo: degradado + fotografía de ambiente (demostración). Para usar la propia: /public/images/hero.jpg */}
       <div className="absolute inset-0 animate-kenburns bg-[radial-gradient(ellipse_at_30%_20%,#7b4a2c_0%,#2b1a10_40%,#0e0d0c_85%)]" />
+      <HeroPhoto />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_35%,rgba(255,226,170,0.22),transparent_40%)]" />
       <div className="absolute inset-0 bg-gradient-to-t from-carbon-950 via-carbon-950/40 to-transparent" />
 
@@ -111,8 +134,7 @@ function FeaturedDishes() {
               <Reveal key={dish.id} className={clsx(i === 1 && 'md:translate-y-12')}>
                 <Link to="/menu" className="group block">
                   <DishVisual
-                    name={dish.name}
-                    palette={dish.palette}
+                    dish={dish}
                     className="aspect-[4/5] rounded-3xl shadow-depth transition duration-700 group-hover:-translate-y-2 group-hover:shadow-glow"
                   />
                   <div className="mt-6 flex items-start justify-between gap-4">

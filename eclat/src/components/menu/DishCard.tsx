@@ -22,7 +22,7 @@ export function DishCard({ dish, onOpen }: { dish: Dish; onOpen: (dish: Dish) =>
         className="flex flex-1 flex-col text-left focus-visible:outline-none"
         aria-label={`Ver detalle de ${dish.name}`}
       >
-        <DishVisual name={dish.name} palette={dish.palette} className="aspect-[4/3] transition duration-700 group-hover:scale-[1.03]" />
+        <DishVisual dish={dish} className="aspect-[4/3] transition duration-700 group-hover:scale-[1.03]" />
         <div className="flex flex-1 flex-col gap-3 p-6">
           <div className="flex items-start justify-between gap-4">
             <h3 className="font-serif text-2xl leading-tight">{dish.name}</h3>

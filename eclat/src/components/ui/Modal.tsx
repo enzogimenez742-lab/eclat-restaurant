@@ -67,7 +67,7 @@ export function Modal({ open, onClose, title, children, size = 'md' }: ModalProp
         aria-modal="true"
         aria-labelledby={titleId}
         className={clsx(
-          'relative max-h-[92vh] w-full overflow-y-auto rounded-t-3xl bg-ivory-50 p-6 shadow-depth sm:rounded-3xl sm:p-10',
+          'relative max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl bg-ivory-50 p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] shadow-depth sm:rounded-3xl sm:p-10',
           'dark:bg-carbon-900 animate-fade-up',
           size === 'lg' ? 'sm:max-w-3xl' : 'sm:max-w-lg',
         )}
@@ -80,7 +80,7 @@ export function Modal({ open, onClose, title, children, size = 'md' }: ModalProp
             type="button"
             onClick={onClose}
             aria-label="Cerrar"
-            className="rounded-full p-2 text-carbon-500 transition hover:bg-carbon-900/5 hover:text-carbon-900 dark:text-ivory-300 dark:hover:bg-ivory-100/10 dark:hover:text-gold-300"
+            className="-mr-2 -mt-1 grid h-11 w-11 place-items-center rounded-full text-carbon-500 transition hover:bg-carbon-900/5 hover:text-carbon-900 dark:text-ivory-300 dark:hover:bg-ivory-100/10 dark:hover:text-gold-300"
           >
             <X className="h-5 w-5" aria-hidden />
           </button>

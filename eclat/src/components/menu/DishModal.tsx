@@ -11,7 +11,7 @@ export function DishModal({ dish, onClose }: { dish: Dish | null; onClose: () =>
     <Modal open={!!dish} onClose={onClose} title={dish?.name ?? ''} size="lg">
       {dish && (
         <div className="grid gap-8 md:grid-cols-2">
-          <DishVisual name={dish.name} palette={dish.palette} className="aspect-square rounded-3xl" />
+          <DishVisual dish={dish} className="aspect-square rounded-3xl" />
           <div className="flex flex-col gap-6">
             <div className="flex items-center justify-between">
               <span className="text-xs uppercase tracking-[0.18em] text-carbon-500 dark:text-ivory-300/70">

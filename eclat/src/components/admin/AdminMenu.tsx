@@ -226,7 +226,7 @@ export function AdminMenu() {
         <ul className="grid gap-4 lg:grid-cols-2">
           {rows.map((dish) => (
             <li key={dish.id} className="flex gap-5 rounded-3xl border border-carbon-900/10 p-4 dark:border-ivory-100/10">
-              <DishVisual name={dish.name} palette={dish.palette} className="h-24 w-24 shrink-0 rounded-2xl" />
+              <DishVisual dish={dish} className="h-24 w-24 shrink-0 rounded-2xl" />
               <div className="flex min-w-0 flex-1 flex-col gap-2">
                 <div className="flex items-start justify-between gap-3">
                   <p className="font-serif text-xl leading-tight">
